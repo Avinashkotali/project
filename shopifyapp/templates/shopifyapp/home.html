@@ -1,0 +1,37 @@
+{% extends 'shopifyapp/base.html' %}
+{%load static%}
+{% block title %}Home - Shopify{% endblock %}
+
+{% block content %}
+  <!-- Hero Section -->
+  <section class="text-white text-center d-flex align-items-center"
+           style="background-image: url('{% static "shopifyapp/images/Herosection.webp" %}');
+                  background-size: cover;
+                  background-position: center;
+                  height: 80vh;">
+    <div class="container">
+      <h1 class="display-4 fw-bold">Discover the Best Products</h1>
+      <p class="lead">Shop top-quality items at amazing prices.</p>
+      <a href="{% url 'shopify:category' 'women' %}" class="btn btn-light btn-lg mt-3">Shop Now</a>
+    </div>
+  </section>
+
+<!-- Brands -->
+<div class="category_heading">MEDAL WORTHY BRANDS TO BAG</div>
+<div class="item">
+  <a href="#"><img class="sale_items" src="{% static 'shopifyapp/images/1.png' %}" alt="Brand 1"></a>
+  <a href="#"><img class="sale_items" src="{% static 'shopifyapp/images/2.png' %}" alt="Brand 2"></a>
+  <a href="#"><img class="sale_items" src="{% static 'shopifyapp/images/3.png' %}" alt="Brand 3"></a>
+  <a href="#"><img class="sale_items" src="{% static 'shopifyapp/images/4.png' %}" alt="Brand 4"></a>
+  <a href="#"><img class="sale_items" src="{% static 'shopifyapp/images/5.png' %}" alt="Brand 5"></a>
+  <a href="#"><img class="sale_items" src="{% static 'shopifyapp/images/6.png' %}" alt="Brand 6"></a>
+  <a href="#"><img class="sale_items" src="{% static 'shopifyapp/images/7.png' %}" alt="Brand 7"></a>
+  <a href="#"><img class="sale_items" src="{% static 'shopifyapp/images/8.png' %}" alt="Brand 8"></a>
+  <a href="#"><img class="sale_items" src="{% static 'shopifyapp/images/9.png' %}" alt="Brand 9"></a>
+  <a href="#"><img class="sale_items" src="{% static 'shopifyapp/images/10.png' %}" alt="Brand 10"></a>
+  <a href="#"><img class="sale_items" src="{% static 'shopifyapp/images/11.png' %}" alt="Brand 11"></a>
+  <a href="#"><img class="sale_items" src="{% static 'shopifyapp/images/12.png' %}" alt="Brand 12"></a>
+</div>
+
+
+{% endblock %}

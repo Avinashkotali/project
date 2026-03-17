@@ -1,0 +1,47 @@
+{%load static%}
+<nav class="navbar navbar-expand-lg bg-white shadow-sm">
+      <div class="container-fluid px-4 d-flex align-items-center">
+        <a class="navbar-brand flex-shrink-0" href="{% url 'shopify:home' %}" style="max-width: 120px;">
+          <img src="{% static 'shopifyapp/images/images.png' %}" alt="Shopify logo" class="img-fluid">
+        </a>
+
+        <div class="collapse navbar-collapse justify-content-center">
+          <ul class="navbar-nav mb-2 mb-lg-0 gap-3">
+            <li class="nav-item"><a class="nav-link" href="{% url 'shopify:category' 'men' %}">Men</a></li>
+            <li class="nav-item"><a class="nav-link" href="{% url 'shopify:category' 'women' %}">Women</a></li>
+            <li class="nav-item"><a class="nav-link" href="{% url 'shopify:category' 'kids' %}">Kids</a></li>
+            <li class="nav-item"><a class="nav-link" href="{% url 'shopify:category' 'kitchen' %}">Home & Living</a></li>
+            <li class="nav-item"><a class="nav-link" href="{% url 'shopify:category' 'studio' %}">Studio<sup class="text-danger">New</sup></a></li>
+          </ul>
+        </div>
+
+        <div class="d-flex align-items-center gap-2 flex-grow-1 mx-3">
+          <span class="material-symbols-outlined search_icon">search</span>
+          <input class="form-control search_input flex-grow-1" placeholder="Search for products, brands, and more">
+        </div>
+
+        <div class="action_container">
+          <a href="#" class="text-decoration-none text-dark">
+            <span class="material-symbols-outlined">person</span>
+            <span>Profile</span>
+          </a>
+        </div>
+
+        <div class="action_container">
+          <a href="#" class="text-decoration-none text-dark">
+            <span class="material-symbols-outlined">favorite</span>
+            <span>Wishlist</span>
+          </a>
+        </div>
+
+        <div class="action_container">
+          <a href="#" class="text-decoration-none text-dark">
+            <span class="material-symbols-outlined">shopping_bag</span>
+            <span>Bag</span>
+          </a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  

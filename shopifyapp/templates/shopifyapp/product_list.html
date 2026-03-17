@@ -1,0 +1,21 @@
+{% extends 'shopifyapp/base.html' %}
+{% block title %}Home{% endblock %}
+{% block body %}
+<h1 class="text-center">Product Categories</h1>
+
+{% for category, products in products_by_category.items %}
+  <h2 style="margin-top: 40px;">{{ category|title }}</h2>
+  <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+    {% for product in products %}
+      <div style="border: 1px solid #ccc; padding: 10px; width: 200px;">
+        <img src="{{ product.image.url }}" alt="{{ product.name }}" style="width: 100%;">
+        <h4>{{ product.name }}</h4>
+        <p>₹ {{ product.price }}</p>
+      </div>
+    {% empty %}
+      <p>No products available.</p>
+    {% endfor %}
+  </div>
+{% endfor %}
+
+{% endblock %}

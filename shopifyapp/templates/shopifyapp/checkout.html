@@ -1,0 +1,29 @@
+{% extends "shopifyapp/base.html" %}
+{% block title %}Checkout{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+  <h3 class="mb-4">Checkout</h3>
+  <form method="POST">
+    {% csrf_token %}
+    <div class="mb-3">
+      <label>Full Name</label>
+      <input type="text" name="full_name" class="form-control" required>
+    </div>
+    <div class="mb-3">
+      <label>Address</label>
+      <textarea name="address" class="form-control" required></textarea>
+    </div>
+    <div class="mb-3">
+      <label>Phone</label>
+      <input type="text" name="phone" class="form-control" required>
+    </div>
+    <p><strong>Total Amount:</strong> ₹ {{ total }}</p>
+    <form method="post" action="{% url 'shopify:place_order' %}">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-success w-100">Place Order</button>
+    </form>
+
+  </form>
+</div>
+{% endblock %}

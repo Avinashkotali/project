@@ -1,0 +1,10 @@
+{% extends "shopifyapp/base.html" %}
+{% block title %}Order Placed{% endblock %}
+
+{% block content %}
+<div class="container text-center mt-5">
+  <h2 class="text-success">Thank you!</h2>
+  <p>Your order has been placed successfully.</p>
+  <a href="{% url 'shopify:home' %}" class="btn btn-dark mt-3">Back to Home</a>
+</div>
+{% endblock %}

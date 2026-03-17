@@ -1,0 +1,28 @@
+{% extends 'shopifyapp/base.html' %}
+{% load static %}
+{% block title %}{{ category }} - Shopify{% endblock %}
+
+{% block content %}
+  <div class="category_heading">Top Picks in {{ category }}</div>
+
+  <div class="container">
+    <div class="row">
+      {% for product in products %}
+        <div class="col-md-3 mb-4">
+          <div class="card h-100 shadow-sm">
+            <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}" style="height: 550px; object-fit: cover;">
+            <div class="card-body text-center">
+              <h5 class="card-title">{{ product.name }}</h5>
+              <p class="card-text">₹ {{ product.price }}</p>
+              <a href="{% url 'shopify:add_to_cart' product.id %}" class="btn btn-dark btn-sm">Add to Cart</a>
+            </div>
+          </div>
+        </div>
+      {% empty %}
+        <p>No products available in this category.</p>
+      {% endfor %}
+    </div>
+
+    <p class="text-end">Total products: {{ products|length }}</p>
+  </div>
+{% endblock %}
